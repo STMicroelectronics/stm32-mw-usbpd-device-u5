@@ -1,6 +1,6 @@
 # STM32U5 Device-Specfic USB Power Delivery Middleware Library MCU Software Component
 
-![latest tag](https://img.shields.io/github/v/tag/STMicroelectronics/stm32-mw-usbpd-device-u5.svg?color=brightgreen)
+![tag](https://img.shields.io/badge/tag-u5_v3.3.2-brightgreen.svg)
 
 ## Overview of the STM32Cube MCU offer on GitHub
 
