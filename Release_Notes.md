@@ -21,6 +21,38 @@ The USB-PD library is developed following the Universal Serial Bus Power Deliver
 and Connector Specification, Revision 2.0 (August, 2019).
 
 # Update History
+<label for="collapse-section10" aria-hidden="true">v3.3.3 / 01-Dec-2026</label>
+<div>
+
+## Main Changes
+
+  Headline
+  ----------------------------------------------------------
+  Low power mode fixes: Type-C events now wake up the port
+  Weak callback USBPD_HW_IF_TypeCEventDetected added to notify the application of a Type-C event
+  VBUS de-initialization added in error recovery
+  Rp/Rd soft trimming applied to the updated list of device IDs and revisions
+
+## Known Limitations
+
+  Outstanding bugs list : None
+
+  Requirements not met or planned in a forthcoming release : None
+
+## Supported Devices and boards
+
+  All STM32U5xx devices embedding USBPD IP
+
+## Backward compatibility
+
+  No compatibility break with previous version
+
+## Dependencies
+
+ This software release is compatible with USB-C Power Delivery Core Stack Library v4.3.3
+
+</div>
+
 <label for="collapse-section9" aria-hidden="true">v3.3.2 / 08-May-2026</label>
 <div>
 

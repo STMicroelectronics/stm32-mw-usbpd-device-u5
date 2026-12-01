@@ -59,7 +59,46 @@ Universal Serial Bus type-C Cable and Connector Specification, Revision
 <section id="update-history" class="col-sm-12 col-lg-8">
 <h1>Update History</h1>
 <div class="collapse">
-<input type="checkbox" id="collapse-section9" checked aria-hidden="true">
+<input type="checkbox" id="collapse-section10" checked aria-hidden="true">
+<label for="collapse-section10" aria-hidden="true">v3.3.3 /
+01-Dec-2026</label>
+<div>
+<h2 id="main-changes">Main Changes</h2>
+<table>
+<thead>
+<tr>
+<th>Headline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Low power mode fixes: Type-C events now wake up the port</td>
+</tr>
+<tr>
+<td>Weak callback USBPD_HW_IF_TypeCEventDetected added to notify the application of a Type-C event</td>
+</tr>
+<tr>
+<td>VBUS de-initialization added in error recovery</td>
+</tr>
+<tr>
+<td>Rp/Rd soft trimming applied to the updated list of device IDs and revisions</td>
+</tr>
+</tbody>
+</table>
+<h2 id="known-limitations">Known Limitations</h2>
+<p>Outstanding bugs list : None</p>
+<p>Requirements not met or planned in a forthcoming release : None</p>
+<h2 id="supported-devices-and-boards">Supported Devices and boards</h2>
+<p>All STM32U5xx devices embedding USBPD IP</p>
+<h2 id="backward-compatibility">Backward compatibility</h2>
+<p>No compatibility break with previous version</p>
+<h2 id="dependencies">Dependencies</h2>
+<p>This software release is compatible with USB-C Power Delivery Core
+Stack Library v4.3.3</p>
+</div>
+</div>
+<div class="collapse">
+<input type="checkbox" id="collapse-section9" aria-hidden="true">
 <label for="collapse-section9" aria-hidden="true">v3.3.2 /
 08-May-2026</label>
 <div>

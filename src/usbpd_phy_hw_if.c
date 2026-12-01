@@ -102,10 +102,11 @@ void USBPD_HW_IF_GlobalHwInit(void)
   rev_id = HAL_GetREVID();
 
   /* This is only needed for some devices/rev. */
-  if (((dev_id == 0x482UL) && (rev_id == 0x3000UL)) ||
-      ((dev_id == 0x481UL) && (rev_id == 0x2001UL)) ||
-      ((dev_id == 0x481UL) && (rev_id == 0x3000UL)) ||
-      ((dev_id == 0x476UL) && (rev_id == 0x1000UL)))
+  if (((dev_id == 0x482UL) && (rev_id == 0x3001UL)) ||
+      ((dev_id == 0x482UL) && (rev_id == 0x3007UL)) ||
+      ((dev_id == 0x476UL) && (rev_id == 0x1001UL)) ||
+      ((dev_id == 0x481UL) && (rev_id == 0x3001UL)) ||
+      ((dev_id == 0x481UL) && (rev_id == 0x3003UL)))
   {
     CLEAR_BIT(UCPD1->CFG3, (UCPD_CFG3_TRIM_CC1_RP | UCPD_CFG3_TRIM_CC2_RP |
                             UCPD_CFG3_TRIM_CC1_RD | UCPD_CFG3_TRIM_CC2_RD)); /* Clear bits to change */
@@ -243,10 +244,11 @@ void USBPDM1_AssertRp(uint8_t PortNum)
          The trimming values are saved in the non-volatile memory. */
 
       /* This is only needed for some devices/rev */
-      if (((dev_id == 0x482UL) && (rev_id == 0x3000UL)) ||
-          ((dev_id == 0x481UL) && (rev_id == 0x2001UL)) ||
-          ((dev_id == 0x481UL) && (rev_id == 0x3000UL)) ||
-          ((dev_id == 0x476UL) && (rev_id == 0x1000UL)))
+      if (((dev_id == 0x482UL) && (rev_id == 0x3001UL)) ||
+          ((dev_id == 0x482UL) && (rev_id == 0x3007UL)) ||
+          ((dev_id == 0x476UL) && (rev_id == 0x1001UL)) ||
+          ((dev_id == 0x481UL) && (rev_id == 0x3001UL)) ||
+          ((dev_id == 0x481UL) && (rev_id == 0x3003UL)))
       {
         CLEAR_BIT(UCPD1->CFG3, (UCPD_CFG3_TRIM_CC1_RP | UCPD_CFG3_TRIM_CC2_RP)); /* Clear bits to change */
 
@@ -269,10 +271,11 @@ void USBPDM1_AssertRp(uint8_t PortNum)
          The trimming values are saved in the non-volatile memory. */
 
       /* This is only needed for some devices/rev */
-      if (((dev_id == 0x482UL) && (rev_id == 0x3000UL)) ||
-          ((dev_id == 0x481UL) && (rev_id == 0x2001UL)) ||
-          ((dev_id == 0x481UL) && (rev_id == 0x3000UL)) ||
-          ((dev_id == 0x476UL) && (rev_id == 0x1000UL)))
+      if (((dev_id == 0x482UL) && (rev_id == 0x3001UL)) ||
+          ((dev_id == 0x482UL) && (rev_id == 0x3007UL)) ||
+          ((dev_id == 0x476UL) && (rev_id == 0x1001UL)) ||
+          ((dev_id == 0x481UL) && (rev_id == 0x3001UL)) ||
+          ((dev_id == 0x481UL) && (rev_id == 0x3003UL)))
       {
         CLEAR_BIT(UCPD1->CFG3, (UCPD_CFG3_TRIM_CC1_RP | UCPD_CFG3_TRIM_CC2_RP)); /* Clear bits to change */
 
@@ -457,7 +460,7 @@ void HW_SignalAttachement(uint8_t PortNum, CCxPin_TypeDef cc)
   /* Disabled non Rd line set CC line enable */
 #define INTERRUPT_MASK  UCPD_IMR_TXMSGDISCIE | UCPD_IMR_TXMSGSENTIE | UCPD_IMR_HRSTDISCIE  | UCPD_IMR_HRSTSENTIE |  \
   UCPD_IMR_TXMSGABTIE  | UCPD_IMR_TXUNDIE     | UCPD_IMR_RXORDDETIE  | UCPD_IMR_RXHRSTDETIE | \
-  UCPD_IMR_RXOVRIE     | UCPD_IMR_RXMSGENDIE
+  UCPD_IMR_RXOVRIE     | UCPD_IMR_RXMSGENDIE  | UCPD_IMR_TYPECEVT1IE | UCPD_IMR_TYPECEVT2IE
 
   MODIFY_REG(Ports[PortNum].husbpd->IMR, INTERRUPT_MASK, INTERRUPT_MASK);
 #endif /* !USBPDCORE_LIB_NO_PD */
@@ -566,10 +569,11 @@ void USBPD_HW_IF_SetResistor_SinkTxNG(uint8_t PortNum)
      The trimming values are saved in the non-volatile memory. */
 
   /* This is only needed for some devices/rev */
-  if (((dev_id == 0x482UL) && (rev_id == 0x3000UL)) ||
-      ((dev_id == 0x481UL) && (rev_id == 0x2001UL)) ||
-      ((dev_id == 0x481UL) && (rev_id == 0x3000UL)) ||
-      ((dev_id == 0x476UL) && (rev_id == 0x1000UL)))
+  if (((dev_id == 0x482UL) && (rev_id == 0x3001UL)) ||
+      ((dev_id == 0x482UL) && (rev_id == 0x3007UL)) ||
+      ((dev_id == 0x476UL) && (rev_id == 0x1001UL)) ||
+      ((dev_id == 0x481UL) && (rev_id == 0x3001UL)) ||
+      ((dev_id == 0x481UL) && (rev_id == 0x3003UL)))
   {
     CLEAR_BIT(UCPD1->CFG3, (UCPD_CFG3_TRIM_CC1_RP | UCPD_CFG3_TRIM_CC2_RP)); /* Clear bits to change */
 
@@ -600,10 +604,11 @@ void USBPD_HW_IF_SetResistor_SinkTxOK(uint8_t PortNum)
      The trimming values are saved in the non-volatile memory. */
 
   /* This is only needed for some devices/rev */
-  if (((dev_id == 0x482UL) && (rev_id == 0x3000UL)) ||
-      ((dev_id == 0x481UL) && (rev_id == 0x2001UL)) ||
-      ((dev_id == 0x481UL) && (rev_id == 0x3000UL)) ||
-      ((dev_id == 0x476UL) && (rev_id == 0x1000UL)))
+  if (((dev_id == 0x482UL) && (rev_id == 0x3001UL)) ||
+      ((dev_id == 0x482UL) && (rev_id == 0x3007UL)) ||
+      ((dev_id == 0x476UL) && (rev_id == 0x1001UL)) ||
+      ((dev_id == 0x481UL) && (rev_id == 0x3001UL)) ||
+      ((dev_id == 0x481UL) && (rev_id == 0x3003UL)))
   {
     CLEAR_BIT(UCPD1->CFG3, (UCPD_CFG3_TRIM_CC1_RP | UCPD_CFG3_TRIM_CC2_RP)); /* Clear bits to change */
 
